@@ -72,7 +72,6 @@
 .actions { text-align: right }
 .actions .link-action { margin-left: 12px }
 
-/* Top bar similar to design */
 .page-topbar{
   background: #f1f6ff;
   border-left: 4px solid var(--primary);
@@ -84,10 +83,8 @@
   margin-bottom: 12px;
 }
 
-/* Card subtle shadow */
 .table-card{ box-shadow: 0 1px 0 rgba(16,24,40,0.03) }
 
-/* Smaller text for table captions */
 .table-card-sub{ color:#6b7280; font-size:0.9rem; margin:0 }
 
 .patients-stats { display:flex; gap:12px; margin-top:14px }
@@ -103,4 +100,70 @@
 @media (max-width:900px) {
   .patients-stats { flex-direction:column }
   .stat-card.small { max-width:100% }
+}
+
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.8); 
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px;
+    border: 1px solid #e1e8ed; 
+    box-shadow: 0 10px 30px rgba(0, 102, 204, 0.15); 
+}
+
+.modal-content h3 {
+    color: #0066cc; 
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #f0f4f8; 
+    border-radius: 8px;
+    background: #fafbfc;
+    transition: 0.3s;
+}
+
+.modal-content input:focus {
+    border-color: #0066cc;
+    outline: none;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #0066cc;
+}
+
+.btn-primary {
+    background: #0066cc;
+    color: white;
+}
+
+.modal-actions button:first-child {
+    background: white;
+    color: #0066cc;
 }

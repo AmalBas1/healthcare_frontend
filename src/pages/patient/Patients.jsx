@@ -5,6 +5,8 @@ import "./Patients.css";
 function Patients() {
     const [patients, setPatients] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [newPatient, setNewPatient] = useState({ nom: "",prenom: "", email: "", dateNaissance: "" });
+    const [showModal, setShowModal] = useState(false);
 
     useEffect(() => {
         axios.get("http://localhost:8080/api/patients")
@@ -26,6 +28,21 @@ function Patients() {
             .catch(err => console.error("erreur", err));
     }
 };
+
+
+    const addPatient = (e) => {
+    e.preventDefault();
+    axios.post("http://localhost:8080/api/patients", newPatient)
+        .then(res => {
+            console.log("Données reçues du serveur:", res.data);
+            setPatients(prevPatients => [...prevPatients, res.data]);
+            setNewPatient({ nom: "", email: "", dateNaissance: "" }); 
+            setShowModal(false);
+            console.log("Patient ajouté avec succès !");
+        })
+        .catch(err => console.error("Erreur lors de l'ajout:", err));
+};
+
     return (
         <div className="patients-page">
             <div className="table-card">
@@ -34,10 +51,29 @@ function Patients() {
                         <h3 className="table-card-title">Annuaire des Patients</h3>
                         <p className="table-card-sub">Visualisation et gestion de la base de données patients.</p>
                     </div>
+
+
                     <div className="table-card-actions">
-                        <button className="btn-primary">Ajouter un patient</button>
+                        <button className="btn-primary" onClick={() => setShowModal(true)}>Ajouter un patient</button>
                     </div>
-                </div>
+                    {showModal && (
+                        <div className="modal-overlay">
+                            <div className="modal-content">
+                                <h3>Nouveau Patient</h3>
+                                <form onSubmit={(e) => { addPatient(e); setShowModal(false); }}>
+                                    <input type="text" placeholder="Nom" value={newPatient.nom} onChange={e => setNewPatient({...newPatient, nom: e.target.value})} required />
+                                    <input type="text" placeholder="Prénom" value={newPatient.prenom} onChange={e => setNewPatient({...newPatient, prenom: e.target.value})} required />
+                                    <input type="email" placeholder="Email" value={newPatient.email} onChange={e => setNewPatient({...newPatient, email: e.target.value})} required />
+                                    <input type="date" value={newPatient.dateNaissance} onChange={e => setNewPatient({...newPatient, dateNaissance: e.target.value})} required />
+                                    <div className="modal-actions">
+                                        <button type="button" onClick={() => setShowModal(false)}>Annuler</button>
+                                        <button type="submit" className="btn-primary">Enregistrer</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    )}
+                         </div>
 
                 {loading ? (
                     <div className="loading-spinner">Chargement...</div>
@@ -54,9 +90,9 @@ function Patients() {
                         <tbody>
                             {patients.map(p => (
                                 <tr key={p.id} className="patients-row">
-                                    <td>{p.name}</td>
+                                    <td>{p.nom}</td>
                                     <td>{p.email}</td>
-                                    <td>{p.dob}</td>
+                                    <td>{p.dateNaissance}</td>
                                     <td className="actions">
                                         <a href="#" className="link-action">Modifier</a>
                                         <a href="#" className="link-action danger"
