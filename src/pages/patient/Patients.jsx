@@ -13,11 +13,12 @@ function Patients() {
             .then(res => {
                 const data = Array.isArray(res.data) ? res.data : (res.data.content || []);
                 setPatients(data);
+                console.log(res.data)
             })
             .catch(err => console.error("Erreur de récupération:", err))
             .finally(() => setLoading(false));
     }, []);
-
+       
 
     const deletePatient = (id) => {
     if (window.confirm("Vous voulez vraiment suuprimer ce patient ?")) {
@@ -32,15 +33,26 @@ function Patients() {
 
     const addPatient = (e) => {
     e.preventDefault();
-    axios.post("http://localhost:8080/api/patients", newPatient)
-        .then(res => {
-            console.log("Données reçues du serveur:", res.data);
-            setPatients(prevPatients => [...prevPatients, res.data]);
-            setNewPatient({ nom: "", email: "", dateNaissance: "" }); 
-            setShowModal(false);
-            console.log("Patient ajouté avec succès !");
-        })
-        .catch(err => console.error("Erreur lors de l'ajout:", err));
+
+    if (newPatient.id) {
+        axios.put(`http://localhost:8080/api/patients/${newPatient.id}`, newPatient)
+            .then(res => {
+                setPatients(patients.map(p => p.id === newPatient.id ? res.data : p));
+                closeModal(); 
+            });
+    } else {
+        axios.post("http://localhost:8080/api/patients", newPatient)
+            .then(res => {
+                setPatients([...patients, res.data]);
+                closeModal();
+            });
+    }
+};
+
+    
+    const closeModal = () => {
+    setNewPatient({ nom: "", prenom: "", email: "", dateNaissance: "" });
+    setShowModal(false);
 };
 
     return (
@@ -54,7 +66,7 @@ function Patients() {
 
 
                     <div className="table-card-actions">
-                        <button className="btn-primary" onClick={() => setShowModal(true)}>Ajouter un patient</button>
+                        <button className="btn-primary" onClick={() => { setNewPatient({ nom: "", prenom: "", email: "", dateNaissance: "", id: null });setShowModal(true); }}>Ajouter un patient</button>
                     </div>
                     {showModal && (
                         <div className="modal-overlay">
@@ -94,7 +106,7 @@ function Patients() {
                                     <td>{p.email}</td>
                                     <td>{p.dateNaissance}</td>
                                     <td className="actions">
-                                        <a href="#" className="link-action">Modifier</a>
+                                        <a href="#" className="link-action" onClick={(e) => { e.preventDefault(); setNewPatient(p); setShowModal(true);}}>Modifier</a>
                                         <a href="#" className="link-action danger"
                                         onClick={(e) => {  e.preventDefault(); deletePatient(p.id);}}>Supprimer</a>
                                     </td>
