@@ -7,23 +7,25 @@ function Patients() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchPatients = async () => {
-            try {
-                const response = await axios.get("http://localhost:8080/api/patients");
-                console.log("les données récupérées:", response.data);
-                const data = Array.isArray(response.data) ? response.data : (response.data.content || []);
+        axios.get("http://localhost:8080/api/patients")
+            .then(res => {
+                const data = Array.isArray(res.data) ? res.data : (res.data.content || []);
                 setPatients(data);
-                setLoading(false);
-            } catch (error) {
-                console.error("Erreur lors de la récupération des patients:", error);
-                setPatients([]);
-                setLoading(false);
-            }
-        };
-
-        fetchPatients();
+            })
+            .catch(err => console.error("Erreur de récupération:", err))
+            .finally(() => setLoading(false));
     }, []);
 
+
+    const deletePatient = (id) => {
+    if (window.confirm("Vous voulez vraiment suuprimer ce patient ?")) {
+        axios.delete(`http://localhost:8080/api/patients/${id}`)
+            .then(() => {
+                setPatients(patients.filter(p => p.id !== id));
+            })
+            .catch(err => console.error("erreur", err));
+    }
+};
     return (
         <div className="patients-page">
             <div className="table-card">
@@ -50,17 +52,18 @@ function Patients() {
                             </tr>
                         </thead>
                         <tbody>
-                            {Array.isArray(patients) && patients.map((p) => (
-                                 <tr key={p.id} className="patients-row">
-                                     <td>{p.name}</td>
+                            {patients.map(p => (
+                                <tr key={p.id} className="patients-row">
+                                    <td>{p.name}</td>
                                     <td>{p.email}</td>
                                     <td>{p.dob}</td>
                                     <td className="actions">
                                         <a href="#" className="link-action">Modifier</a>
-                                        <a href="#" className="link-action danger">Supprimer</a>
+                                        <a href="#" className="link-action danger"
+                                        onClick={(e) => {  e.preventDefault(); deletePatient(p.id);}}>Supprimer</a>
                                     </td>
                                 </tr>
-                             ))}
+                            ))}
                         </tbody>
                     </table>
                 )}
