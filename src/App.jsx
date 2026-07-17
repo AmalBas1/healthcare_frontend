@@ -1,11 +1,11 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
-import Dashboard from './pages/Dashboard';
-import Patients from './pages/Patients';
-import Doctors from './pages/Doctors';
-import Appointments from './pages/Appointments';
-import About from './pages/About';
+import Dashboard from './pages/dashboard/Dashboard';
+import Patients from './pages/patient/Patients';
+import Doctors from './pages/doctors/Doctors';
+import Appointments from './pages/appointments/Appointments';
+import About from './pages/about/About';
 
 function App() {
   return (
