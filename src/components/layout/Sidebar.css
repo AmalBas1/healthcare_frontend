@@ -6,8 +6,8 @@
   left: 0;
   width: var(--sidebar-width);
   height: 100vh;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #e0eaf5;
+  color: #1e3a8a;
   padding: 28px 18px;
   display: flex;
   flex-direction: column;
@@ -20,7 +20,7 @@
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #1e3a8a;
 }
 
 .sidebar-nav {
@@ -33,7 +33,7 @@
 }
 
 .sidebar-link {
-  color: #475569;
+  color: #1e3a8a;
   text-decoration: none;
   padding: 8px 10px;
   border-radius: 6px;
@@ -43,7 +43,8 @@
 
 .sidebar-link:hover {
   background: #eef6ff;
-  color: #0f172a;
+  color: #1e3a8a;
+  font-weight: 600;
 }
 
 .sidebar-link.active {
