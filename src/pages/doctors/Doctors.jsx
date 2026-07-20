@@ -70,6 +70,7 @@ function Doctors() {
     }
   }
 
+  const uniqueSpecialties = [...new Set(doctors.map(d => d.specialite))].length;
   return (
      <div className="patients-page">
             <div className="table-card">
@@ -135,8 +136,16 @@ function Doctors() {
 
             <div className="patients-stats">
                 <div className="stat-card">
-                    <div className="stat-label">TOTAL MÉDECINS</div>
+                    <div className="stat-label">TOTAL PRATICIENS</div>
                     <div className="stat-value">{doctors.length}</div>
+                </div>
+                <div className="stat-card">
+                    <div className="stat-label">CONSULTATIONS / JOUR</div>
+                    <div className="stat-value">148</div>
+                </div>
+                <div className="stat-card">
+                    <div className="stat-label">SPÉCIALITÉS</div>
+                    <div className="stat-value">{uniqueSpecialties}</div>
                 </div>
             </div>
         </div>
