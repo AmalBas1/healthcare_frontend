@@ -1,6 +1,6 @@
-.patients-page { background-color: #f8f9fe; padding: 30px; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+.patients-page { max-width: 100%; background-color: #f8f9fe; padding: 30px; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
 
-.table-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.table-card { max-width: 100%; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
 
 .table-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 
