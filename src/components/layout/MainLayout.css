@@ -12,6 +12,7 @@
 }
 
 .content-main {
+  margin-left:20px;
   padding: 24px;
   flex: 1;
 }
