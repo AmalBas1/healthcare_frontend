@@ -8,24 +8,57 @@ function Patients() {
     const [showModal, setShowModal] = useState(false);
 
     useEffect(() => {
+        fetchPatients();
+    }, []);
+
+    const fetchPatients = () => {
         axios.get("http://localhost:8080/api/patients").then(res => {
             const data = Array.isArray(res.data) ? res.data : (res.data.content || []);
             setPatients(data);
         });
-    }, []);
+    };
 
     const addPatient = (e) => {
         e.preventDefault();
+        
         if (newPatient.id) {
-            axios.put(`http://localhost:8080/api/patients/${newPatient.id}`, newPatient).then(() => window.location.reload());
+            axios.put(`http://localhost:8080/api/patients/${newPatient.id}`, newPatient)
+                .then((res) => {
+                    setPatients(patients.map(p => p.id === newPatient.id ? res.data : p));
+                    setShowModal(false);
+                    setNewPatient({ nom: "", prenom: "", email: "", dateNaissance: "" });
+                })
+                .catch(err => {
+                    console.error("Erreur modification:", err);
+                    alert("Erreur lors de la modification. Vérifiez les champs.");
+                });
         } else {
-            axios.post("http://localhost:8080/api/patients", newPatient).then(() => window.location.reload());
+            axios.post("http://localhost:8080/api/patients", newPatient)
+                .then((res) => {
+                    setPatients([...patients, res.data]);
+                    setShowModal(false);
+                    setNewPatient({ nom: "", prenom: "", email: "", dateNaissance: "" });
+                })
+                .catch(err => {
+                    console.error("Erreur ajout:", err);
+                    if (err.response && err.response.status === 400) {
+                        alert("Erreur : Cet email existe déjà ou les informations sont invalides !");
+                    } else {
+                        alert("Erreur lors de l'enregistrement du patient.");
+                    }
+                });
         }
     };
 
     const deletePatient = (id) => {
-        if(window.confirm("Supprimer ?")) {
-            axios.delete(`http://localhost:8080/api/patients/${id}`).then(() => setPatients(patients.filter(p => p.id !== id)));
+        if(window.confirm("Voulez-vous vraiment supprimer ce patient ?")) {
+            axios.delete(`http://localhost:8080/api/patients/${id}`)
+                .then(() => {
+                    setPatients(patients.filter(p => p.id !== id));
+                })
+                .catch(err => {
+                    console.error("Erreur suppression:", err);
+                });
         }
     };
 
@@ -39,16 +72,23 @@ function Patients() {
 
                 {showModal && (
                     <form onSubmit={addPatient}>
-                        <input placeholder="Nom" value={newPatient.nom} onChange={e => setNewPatient({...newPatient, nom: e.target.value})} />
-                        <input placeholder="Prénom" value={newPatient.prenom} onChange={e => setNewPatient({...newPatient, prenom: e.target.value})} />
-                        <input placeholder="Email" value={newPatient.email} onChange={e => setNewPatient({...newPatient, email: e.target.value})} />
-                        <input type="date" value={newPatient.dateNaissance} onChange={e => setNewPatient({...newPatient, dateNaissance: e.target.value})} />
+                        <input placeholder="Nom" value={newPatient.nom} onChange={e => setNewPatient({...newPatient, nom: e.target.value})} required />
+                        <input placeholder="Prénom" value={newPatient.prenom} onChange={e => setNewPatient({...newPatient, prenom: e.target.value})} required />
+                        <input type="email" placeholder="Email" value={newPatient.email} onChange={e => setNewPatient({...newPatient, email: e.target.value})} required />
+                        <input type="date" value={newPatient.dateNaissance} onChange={e => setNewPatient({...newPatient, dateNaissance: e.target.value})} required />
                         <button type="submit" className="btn-primary">Enregistrer</button>
                     </form>
                 )}
 
                 <table className="patients-table">
-                    <thead><tr><th>NOM</th><th>EMAIL</th><th>DATE NAISSANCE</th><th>ACTIONS</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>NOM</th>
+                            <th>EMAIL</th>
+                            <th>DATE NAISSANCE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         {patients.map(p => (
                             <tr key={p.id}>
@@ -56,7 +96,7 @@ function Patients() {
                                 <td>{p.email}</td>
                                 <td>{p.dateNaissance}</td>
                                 <td>
-                                    <button  className="btn-link" onClick={() => { setNewPatient(p); setShowModal(true); }}>Modifier</button>
+                                    <button className="btn-link" onClick={() => { setNewPatient(p); setShowModal(true); }}>Modifier</button>
                                     <button className="btn-link danger" onClick={() => deletePatient(p.id)}>Supprimer</button>
                                 </td>
                             </tr>
