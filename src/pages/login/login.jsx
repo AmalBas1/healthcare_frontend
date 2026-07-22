@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import api from '../api/axios';
+import axios from '../../api/axios';
 import { useNavigate } from 'react-router-dom';
+import './login.css'
 
 function Login() {
     const [username, setUsername] = useState('');
@@ -18,36 +19,39 @@ function Login() {
                 navigate('/dashboard');
             })
             .catch((err) => {
-                alert("Erreur: Email ou mot de passe غلط!");
+                alert("Erreur: Email ou mot de passe incorrect!");
             });
     };
 
     return (
-        <div style={{ padding: '50px' }}>
-            <h2>Connexion HealthCare+</h2>
-            <form onSubmit={handleLogin}>
-                <div>
-                    <label>Nom d'utilisateur: </label>
-                    <input 
-                        type="text" 
-                        value={username} 
-                        onChange={(e) => setUsername(e.target.value)} 
-                    />
-                </div>
-                <br />
-                <div>
-                    <label>Mot de passe: </label>
-                    <input 
-                        type="password" 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)} 
-                    />
-                </div>
-                <br />
-                <button type="submit">Se connecter</button>
-            </form>
+       <div className="login-container">
+            <div className="login-box">
+                <h2 className="login-title">HealthCare+ Login</h2>
+                <form onSubmit={handleLogin}>
+                    <div className="login-group">
+                        <label>Nom d'utilisateur</label>
+                        <input 
+                            type="text" 
+                            value={username} 
+                            onChange={(e) => setUsername(e.target.value)} 
+                            required
+                        />
+                    </div>
+                    <div className="login-group">
+                        <label>Mot de passe</label>
+                        <input 
+                            type="password" 
+                            value={password} 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            required
+                        />
+                    </div>
+                    <button type="submit" className="login-btn">Se connecter</button>
+                </form>
+            </div>
         </div>
     );
 }
+
 
 export default Login;
