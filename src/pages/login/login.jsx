@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from '../../api/axios';
+import api from '../../api/axios'; 
 import { useNavigate } from 'react-router-dom';
 import './login.css'
 
@@ -11,12 +11,14 @@ function Login() {
     const handleLogin = (e) => {
         e.preventDefault(); 
 
-        api.post('/auth/login', { username, password })
+        api.post('/auth/login', { username, password }) 
             .then((res) => {
                 localStorage.setItem('token', res.data.token);
                 localStorage.setItem('user', JSON.stringify(res.data));
+               
+                
 
-                navigate('/dashboard');
+                navigate('/');
             })
             .catch((err) => {
                 alert("Erreur: Email ou mot de passe incorrect!");
@@ -52,6 +54,5 @@ function Login() {
         </div>
     );
 }
-
 
 export default Login;
