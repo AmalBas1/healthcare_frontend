@@ -1,6 +1,7 @@
 import MainLayout from "../../components/layout/MainLayout";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import "./Dashbord.css"
 
 function Dashboard() {
     const [nbrtotal,setnbrtotal]=useState();
@@ -13,7 +14,7 @@ function Dashboard() {
             })
         },[])
   return (
-    <MainLayout title="Dashboard">
+    
       <div className="stats-grid">
         <div className="stat-card">
           <h3>Patients</h3>
@@ -28,7 +29,7 @@ function Dashboard() {
           <p>324</p>
         </div>
       </div>
-    </MainLayout>
+    
   )
 }
 
