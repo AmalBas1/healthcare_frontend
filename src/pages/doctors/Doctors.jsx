@@ -1,6 +1,7 @@
 import React, {useState,useEffect} from 'react';
 import axios from 'axios';
 import "../patient/Patients.css"
+import api from '../../api/axios';
 
 function Doctors() {
 
@@ -13,7 +14,7 @@ function Doctors() {
   },[])
 
   const fetchDoctors=() => {
-    axios.get("http://localhost:8080/api/medecins").then(res=>{
+    api.get("/medecins").then(res=>{
       const data = Array.isArray(res.data) ? res.data : (res.data.content || [])
       setDoctors(data);
     })
@@ -25,7 +26,7 @@ function Doctors() {
 
 
     if(newDoctor.id){
-      axios.put(`http://localhost:8080/api/medecins/${newDoctor.id}`, newDoctor)
+      api.put(`/medecins/${newDoctor.id}`, newDoctor)
       .then((res) =>{setDoctors(doctors.map(d=>d.id === newDoctor.id ? res.data : d));
         setShowModal(false);
         setNewDoctor({nom: "", specialite:"", email:""})
@@ -37,7 +38,7 @@ function Doctors() {
         alert("Erreur lors de la modification. Vérifiez les champs.")
       });
     }else{
-      axios.post("http://localhost:8080/api/medecins", newDoctor)
+      api.post("medecins", newDoctor)
       .then((res)=> {
         setDoctors([...doctors, res.data])
         setShowModal(false)
@@ -59,7 +60,7 @@ function Doctors() {
 
   const deleteDoctor = (id) =>{
     if(window.confirm("Voulez-vous vraiment supprimer ce médecin ?")){
-      axios.delete(`http://localhost:8080/api/medecins/${id}`)
+      api.delete(`/medecins/${id}`)
       .then (() =>{
         setDoctors(doctors.filter(d => d.id !== id));
       })

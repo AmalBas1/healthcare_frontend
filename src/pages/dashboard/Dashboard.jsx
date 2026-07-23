@@ -4,6 +4,7 @@ import axios from "axios";
 import { SiD } from "react-icons/si";
 import Sidebar from "../../components/layout/Sidebar";
 import "./Dashbord.css"
+import api from "../../api/axios";
 
 function Dashboard() {
     const [nbrtotal,setnbrtotal]=useState();
@@ -11,10 +12,11 @@ function Dashboard() {
     
      
    useEffect(()=>{
-            axios.get("http://localhost:8080/api/patients")
+            api.get("/patients")
             .then(res=>{
                 const data = Array.isArray(res.data) ? res.data : (res.data.content || []);
-                        setnbrtotal(res.data.numberOfElements);
+                        console.log(res.data.content)
+                        setnbrtotal(res.data.content.length)
                         
             })
         },[])

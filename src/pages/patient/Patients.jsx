@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Patients.css";
+import api from "../../api/axios";
 
 function Patients() {
     const [patients, setPatients] = useState([]);
@@ -12,7 +13,7 @@ function Patients() {
     }, []);
 
     const fetchPatients = () => {
-        axios.get("http://localhost:8080/api/patients").then(res => {
+        api.get("/patients").then(res => {
             const data = Array.isArray(res.data) ? res.data : (res.data.content || []);
             setPatients(data);
         });
