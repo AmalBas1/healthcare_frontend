@@ -8,8 +8,7 @@ import "./Dashbord.css"
 function Dashboard() {
     const [nbrtotal,setnbrtotal]=useState();
 
-    const user=JSON.parse(localStorage.getItem("user"))
-    console.log(user)
+    
      
    useEffect(()=>{
             axios.get("http://localhost:8080/api/patients")

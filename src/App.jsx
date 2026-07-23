@@ -8,6 +8,7 @@ import Appointments from './pages/appointments/Appointments';
 import About from './pages/about/About';
 import Login from './pages/login/login';
 import PrivateRoute from './components/PrivateRoute';
+import PatientProfile from './pages/patientProfile/PatientProfile';
 
 function App() {
   return (
@@ -24,7 +25,8 @@ function App() {
           <Route path="/patients" element={<Patients />} />
           <Route path="/doctors" element={<Doctors />} />
           <Route path="/appointments" element={<Appointments />} />
-          <Route path="/about" element={<About />} /> 
+          <Route path="/about" element={<About />} />
+          <Route path="/patients/profile" element={<PatientProfile />} /> 
         </Routes>
       </MainLayout>
       </PrivateRoute>

@@ -14,14 +14,21 @@ function Login() {
         api.post('/auth/login', { username, password }) 
             .then((res) => {
                 localStorage.setItem('token', res.data.token);
-                localStorage.setItem('user', JSON.stringify(res.data));
+                localStorage.setItem("role", res.data.role);
+                localStorage.setItem("username", res.data.username);
                
-                
+               const role = res.data.role;
+            if (role === "PATIENT") {
+                navigate("/patients/profile");
+            }else{ 
+                 navigate('/');
+            }
 
-                navigate('/');
+               
             })
             .catch((err) => {
-                alert("Erreur: Email ou mot de passe incorrect!");
+                console.error("Erreur de connexion:", err);
+                alert("Erreur: username ou mot de passe incorrect!");
             });
     };
 
