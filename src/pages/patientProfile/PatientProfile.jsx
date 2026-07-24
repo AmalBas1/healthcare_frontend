@@ -45,10 +45,6 @@ function PatientProfile() {
                             <span className="info-value">{patient.telephone}</span>
                         </div>
                         <div className="info-item">
-                            <span className="info-label">Adresse:</span>
-                            <span className="info-value">{patient.adresse}</span>
-                        </div>
-                        <div className="info-item">
                             <span className="info-label">Date de Naissance:</span>
                             <span className="info-value">{patient.dateNaissance}</span>
                         </div>

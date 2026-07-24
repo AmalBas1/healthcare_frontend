@@ -20,7 +20,10 @@ function Login() {
                const role = res.data.role;
             if (role === "PATIENT") {
                 navigate("/patients/profile");
-            }else{ 
+            } else if( role === "MEDECIN"){
+                navigate("/medecins/profile");
+            }
+            else{ 
                  navigate('/');
             }
 
